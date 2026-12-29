@@ -12,20 +12,6 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Music unlock / arcade start screen -->
-  <div class="start-screen" id="startScreen" role="dialog" aria-modal="true" aria-label="Start Shreya's World">
-    <div class="start-card mc-panel">
-      <div class="start-emblem" aria-hidden="true">
-        <span class="se-top"></span><span class="se-side"></span><span class="se-front"></span>
-      </div>
-      <p class="start-eyebrow mc-text-sm">SHREYA'S WORLD</p>
-      <h2 class="start-title mc-text">READY TO PLAY?</h2>
-      <p class="start-sub">6 levels · 4 quests · 1 bonus arcade<br/>With soft Minecraft music &amp; click sounds.</p>
-      <button class="mc-btn primary xl" id="startBtn" type="button"><span class="mc-btn-top">▶ CLICK TO START</span></button>
-      <p class="start-hint">♪ Music starts automatically when you enter</p>
-    </div>
-  </div>
-
   <canvas id="skyCanvas" class="sky-canvas" aria-hidden="true"></canvas>
 
   <!-- Weather layers -->
@@ -59,13 +45,6 @@
 
     <div class="hud-controls">
       <div class="xp-pill" title="Your explorer score"><span class="xp-pill-star">✦</span><span id="xpScore">0</span><small>XP</small></div>
-      <button class="arcade-btn" id="arcadeOpenBtn" type="button" aria-label="Open arcade mini-game" title="Play bonus arcade mini-game">
-        <span aria-hidden="true">🕹</span><span class="arcade-label">ARCADE</span>
-      </button>
-      <button class="music-btn on" id="musicToggle" type="button" aria-pressed="true" aria-label="Toggle background music">
-        <span class="music-icon" aria-hidden="true">♪</span>
-        <span class="music-label" id="musicLabel">MUSIC ON</span>
-      </button>
     </div>
   </header>
 
@@ -758,7 +737,7 @@
         </span>
         <span>Shreya Udaya Vernekar</span>
       </div>
-      <p class="footer-note">Crafted block by block · Press 🕹 ARCADE for a bonus mini-game</p>
+      <p class="footer-note">Crafted block by block · soft Minecraft world</p>
       <a class="back-top" href="#home">▲ BACK</a>
     </div>
   </footer>
@@ -774,32 +753,6 @@
         <button class="dialog-close" id="caseClose" aria-label="Close" type="button">✕</button>
       </div>
       <div class="dialog-body" id="caseBody"></div>
-    </div>
-  </dialog>
-
-  <!-- Bonus arcade mini-game -->
-  <dialog class="arcade-dialog" id="arcadeDialog" aria-labelledby="arcadeTitle">
-    <div class="arcade-box mc-panel">
-      <div class="panel-head arcade-head">
-        <span class="panel-title mc-text-sm" id="arcadeTitle">🕹 GEM RUSH</span>
-        <button class="dialog-close" id="arcadeClose" type="button" aria-label="Close arcade">✕</button>
-      </div>
-      <div class="arcade-body">
-        <div class="arcade-stats">
-          <span>SCORE <strong id="arcScore">0</strong></span>
-          <span>BEST <strong id="arcBest">0</strong></span>
-          <span>TIME <strong id="arcTime">30</strong>s</span>
-        </div>
-        <div class="arcade-stage">
-          <canvas id="arcadeCanvas" width="520" height="360" aria-label="Gem Rush mini-game: catch emeralds and avoid TNT"></canvas>
-          <div class="arcade-overlay" id="arcOverlay">
-            <p class="arc-msg mc-text-sm" id="arcMsg">GEM RUSH</p>
-            <p class="arc-sub" id="arcSub">Catch green emeralds &amp; gold stars. Dodge red TNT!<br/>Move with mouse, touch, or ← → arrow keys.</p>
-            <button class="mc-btn primary" id="arcStartBtn" type="button"><span class="mc-btn-top">▶ PLAY NOW</span></button>
-          </div>
-        </div>
-        <p class="arcade-tip">Bonus XP is added to your explorer score every time you play!</p>
-      </div>
     </div>
   </dialog>
 
