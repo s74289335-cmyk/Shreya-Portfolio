@@ -12,6 +12,20 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Music unlock / arcade start screen -->
+  <div class="start-screen" id="startScreen" role="dialog" aria-modal="true" aria-label="Start Shreya's World">
+    <div class="start-card mc-panel">
+      <div class="start-emblem" aria-hidden="true">
+        <span class="se-top"></span><span class="se-side"></span><span class="se-front"></span>
+      </div>
+      <p class="start-eyebrow mc-text-sm">SHREYA'S WORLD</p>
+      <h2 class="start-title mc-text">READY TO PLAY?</h2>
+      <p class="start-sub">6 levels · 4 quests · 1 bonus arcade<br/>With soft Minecraft music &amp; click sounds.</p>
+      <button class="mc-btn primary xl" id="startBtn" type="button"><span class="mc-btn-top">▶ CLICK TO START</span></button>
+      <p class="start-hint">♪ Music starts automatically when you enter</p>
+    </div>
+  </div>
+
   <canvas id="skyCanvas" class="sky-canvas" aria-hidden="true"></canvas>
 
   <!-- Weather layers -->
@@ -43,6 +57,16 @@
       <a class="nav-resume" href="assets/Shreya-Vernekar-Resume.pdf" target="_blank" rel="noreferrer">RESUME</a>
     </nav>
 
+    <div class="hud-controls">
+      <div class="xp-pill" title="Your explorer score"><span class="xp-pill-star">✦</span><span id="xpScore">0</span><small>XP</small></div>
+      <button class="arcade-btn" id="arcadeOpenBtn" type="button" aria-label="Open arcade mini-game" title="Play bonus arcade mini-game">
+        <span aria-hidden="true">🕹</span><span class="arcade-label">ARCADE</span>
+      </button>
+      <button class="music-btn on" id="musicToggle" type="button" aria-pressed="true" aria-label="Toggle background music">
+        <span class="music-icon" aria-hidden="true">♪</span>
+        <span class="music-label" id="musicLabel">MUSIC ON</span>
+      </button>
+    </div>
   </header>
 
   <div class="xp-rail" aria-hidden="true">
@@ -65,7 +89,7 @@
             <a class="mc-btn" href="assets/Shreya-Vernekar-Resume.pdf" target="_blank" rel="noreferrer"><span class="mc-btn-top">📄 RESUME</span></a>
           </div>
           <div class="stat-row">
-            <div class="stat-block"><span class="stat-num" data-count="3">0</span><span class="stat-label">BUILDS</span></div>
+            <div class="stat-block"><span class="stat-num" data-count="4">0</span><span class="stat-label">BUILDS</span></div>
             <div class="stat-block"><span class="stat-num" data-count="3">0</span><span class="stat-label">INTERNSHIPS</span></div>
             <div class="stat-block"><span class="stat-num" data-count="1">0</span><span class="stat-label">HACKATHON WIN</span></div>
           </div>
@@ -119,7 +143,7 @@
         <div class="about-grid">
           <article class="mc-panel profile-panel reveal from-left">
             <div class="panel-head">
-              <span class="panel-title"><span class="panel-ico">◆
+              <span class="panel-title"><span class="panel-ico">◆</span> PLAYER PROFILE</span>
               <span class="panel-badge live"><i></i> ONLINE</span>
             </div>
             <div class="profile-card">
@@ -189,7 +213,7 @@
             </div>
 
             <div class="slot-links reveal from-right">
-              <a class="slot-link" href="" target="_blank" rel="noreferrer">
+              <a class="slot-link" href="https://github.com/s74289335-cmyk" target="_blank" rel="noreferrer">
                 <span class="slot-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.36 9.36 0 0 1 12 6.95c.85 0 1.7.12 2.5.35 1.9-1.32 2.74-1.05 2.74-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg></span>
                 <span>GITHUB</span>
               </a>
@@ -222,9 +246,12 @@
 
         <div class="quest-board">
           <div class="quest-pathline" aria-hidden="true">
-            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
-              <path d="M100 70 C 260 10, 360 110, 520 60 S 780 10, 900 60 S 1040 110, 1120 60" fill="none" stroke="#8fcf72" stroke-width="4" stroke-dasharray="12 10"/>
-              <rect x="94" y="64" width="12" height="12" fill="#8fcf72"/><rect x="514" y="54" width="12" height="12" fill="#8fd7f2"/><rect x="1114" y="54" width="12" height="12" fill="#f2cfa0"/>
+            <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+              <path d="M90 42 C 220 10, 280 68, 440 40 S 640 12, 790 42 S 980 68, 1110 40" fill="none" stroke="#8fcf72" stroke-width="4" stroke-dasharray="12 10"/>
+              <rect x="84" y="36" width="12" height="12" fill="#8fcf72"/>
+              <rect x="434" y="34" width="12" height="12" fill="#8fd7f2"/>
+              <rect x="784" y="36" width="12" height="12" fill="#f2cfa0"/>
+              <rect x="1104" y="34" width="12" height="12" fill="#c79bf2"/>
             </svg>
           </div>
 
@@ -314,11 +341,11 @@
                 <p class="quest-type">PRODUCT / FRONTEND</p>
                 <h3 class="quest-title mc-text-sm">LAYERLY</h3>
                 <p class="quest-desc">Layerly is a visual website editor that simplifies frontend development through intuitive drag-and-drop interactions. It allows users to customize layouts, edit elements, and apply animations and visual effects with ease. Designed to support multiple frontend frameworks, it aims to preserve original source code while enabling visual customization. Layerly combines creative design, interactive editing, and developer flexibility in one platform.</p>
-                <div class="loot-row"><span class="loot">React</span><span class="loot">Node.js</span><span class="loot">SupaBase</span><span class="loot">SHA-256</span><span class="loot">HTML</span><span class="loot">CSS</span></div>
+                <div class="loot-row"><span class="loot">React</span><span class="loot">Node.js</span><span class="loot">Supabase</span><span class="loot">SHA-256</span><span class="loot">HTML</span><span class="loot">CSS</span></div>
                 <div class="quest-actions">
                   <a class="mc-btn small primary" href="https://layerly.s74289335.workers.dev" target="_blank" rel="noreferrer"><span class="mc-btn-top">PLAY DEMO ↗</span></a>
                   <a class="mc-btn small" href="https://github.com/s74289335-cmyk/Layerly.git" target="_blank" rel="noreferrer"><span class="mc-btn-top">CODE</span></a>
-                  <button class="text-btn" data-open-case="ranano" type="button">[ details ]</button>
+                  <button class="text-btn" data-open-case="layerly" type="button">[ details ]</button>
                 </div>
               </div>
             </article>
@@ -328,26 +355,30 @@
                 <span class="quest-id">QUEST 04</span>
                 <span class="quest-status live"><i></i> LIVE</span>
               </div>
-              <div class="quest-screen screen-sky">
+              <div class="quest-screen screen-lilac">
                 <div class="screen-grid"></div>
                 <div class="quest-art">
-                  <div class="pixel-play">
-                    <div class="pp-frame"><div class="pp-tri"></div></div>
-                    <div class="pp-spark s1"></div><div class="pp-spark s2"></div><div class="pp-spark s3"></div>
+                  <div class="pixel-chat">
+                    <div class="pc-row"><span class="b"></span><span class="b"></span><span class="b"></span><span class="b"></span><span class="b"></span><span class="b"></span><span class="b"></span></div>
+                    <div class="pc-row"><span class="b"></span><span class="w"></span><span class="w"></span><span class="w"></span><span class="w"></span><span class="w"></span><span class="b"></span></div>
+                    <div class="pc-row"><span class="b"></span><span class="w"></span><span class="p"></span><span class="w"></span><span class="p"></span><span class="w"></span><span class="b"></span></div>
+                    <div class="pc-row"><span class="b"></span><span class="w"></span><span class="w"></span><span class="w"></span><span class="w"></span><span class="w"></span><span class="b"></span></div>
+                    <div class="pc-row"><span></span><span class="b"></span><span class="b"></span><span class="w"></span><span></span><span></span><span></span></div>
+                    <div class="pc-row"><span></span><span></span><span class="b"></span><span class="b"></span><span></span><span></span><span></span></div>
                   </div>
                 </div>
-                <span class="screen-label">CHAT.MUSE</span>
+                <span class="screen-label">CHATMUSE.AI</span>
                 <div class="screen-sparkles"><span></span><span></span><span></span></div>
               </div>
               <div class="quest-body">
                 <p class="quest-type">AI / CREATIVE</p>
-                <h3 class="quest-title mc-text-sm">CHAT MUSE</h3>
+                <h3 class="quest-title mc-text-sm">CHATMUSE</h3>
                 <p class="quest-desc">ChatMuse is an open-source AI chatbot that helps people understand complex public documents - like scholarships, welfare schemes, and government notices - by answering questions strictly from the uploaded PDF and refusing to guess when the answer isn't there.</p>
-                <div class="loot-row"><span class="loot">Python</span><span class="loot">FastAPI</span><span class="loot">LangChain-style RAG pipeline </span><span class="loot">JavaScript</span><span class="loot">ChromaDB</span><span class="loot">Tesseract OCR</span></div>
+                <div class="loot-row"><span class="loot">Python</span><span class="loot">FastAPI</span><span class="loot">RAG Pipeline</span><span class="loot">JavaScript</span><span class="loot">ChromaDB</span><span class="loot">Tesseract OCR</span></div>
                 <div class="quest-actions">
                   <a class="mc-btn small primary" href="https://chatmuse-epqn.onrender.com/" target="_blank" rel="noreferrer"><span class="mc-btn-top">PLAY DEMO ↗</span></a>
                   <a class="mc-btn small" href="https://github.com/s74289335-cmyk/ChatMuse" target="_blank" rel="noreferrer"><span class="mc-btn-top">CODE</span></a>
-                  <button class="text-btn" data-open-case="ranano" type="button">[ details ]</button>
+                  <button class="text-btn" data-open-case="chatmuse" type="button">[ details ]</button>
                 </div>
               </div>
             </article>
@@ -591,7 +622,7 @@
                   <span class="slot-name mc-text-sm">AI &amp; ML</span>
                 </div>
                 <div class="slot-items">
-                  <span class="item">LLLMs</span>
+                  <span class="item">LLMs</span>
                   <span class="item">RAG</span>
                   <span class="item">Gen AI</span>
                   <span class="item">Prompt Engineering</span>
@@ -628,7 +659,7 @@
                   <span class="item">PostgreSQL</span>
                   <span class="item">Docker</span>
                   <span class="item">Git & GitHub</span>
-                  <span class="item">S Code</span>
+                  <span class="item">VS Code</span>
                 </div>
               </div>
             </div>
@@ -644,7 +675,7 @@
                   <span class="item">Testing</span>
                   <span class="item">Debugging</span>
                   <span class="item">Product thinking</span>
-                  <span class="item">Product developnment</span>
+                  <span class="item">Product Development</span>
                 </div>
               </div>
             </div>
@@ -701,7 +732,7 @@
               <span class="portal-text"><span class="portal-label">LINKEDIN</span><span class="portal-value">shreya-udaya-vernekar</span></span>
               <span class="portal-arr">↗</span>
             </a>
-            <a class="portal-link" href="" target="_blank" rel="noreferrer">
+            <a class="portal-link" href="https://github.com/s74289335-cmyk" target="_blank" rel="noreferrer">
               <span class="portal-icon">&lt;/&gt;</span>
               <span class="portal-text"><span class="portal-label">GITHUB</span><span class="portal-value">github.com/s74289335-cmyk</span></span>
               <span class="portal-arr">↗</span>
@@ -727,7 +758,7 @@
         </span>
         <span>Shreya Udaya Vernekar</span>
       </div>
-      <p class="footer-note"></p>
+      <p class="footer-note">Crafted block by block · Press 🕹 ARCADE for a bonus mini-game</p>
       <a class="back-top" href="#home">▲ BACK</a>
     </div>
   </footer>
@@ -743,6 +774,32 @@
         <button class="dialog-close" id="caseClose" aria-label="Close" type="button">✕</button>
       </div>
       <div class="dialog-body" id="caseBody"></div>
+    </div>
+  </dialog>
+
+  <!-- Bonus arcade mini-game -->
+  <dialog class="arcade-dialog" id="arcadeDialog" aria-labelledby="arcadeTitle">
+    <div class="arcade-box mc-panel">
+      <div class="panel-head arcade-head">
+        <span class="panel-title mc-text-sm" id="arcadeTitle">🕹 GEM RUSH</span>
+        <button class="dialog-close" id="arcadeClose" type="button" aria-label="Close arcade">✕</button>
+      </div>
+      <div class="arcade-body">
+        <div class="arcade-stats">
+          <span>SCORE <strong id="arcScore">0</strong></span>
+          <span>BEST <strong id="arcBest">0</strong></span>
+          <span>TIME <strong id="arcTime">30</strong>s</span>
+        </div>
+        <div class="arcade-stage">
+          <canvas id="arcadeCanvas" width="520" height="360" aria-label="Gem Rush mini-game: catch emeralds and avoid TNT"></canvas>
+          <div class="arcade-overlay" id="arcOverlay">
+            <p class="arc-msg mc-text-sm" id="arcMsg">GEM RUSH</p>
+            <p class="arc-sub" id="arcSub">Catch green emeralds &amp; gold stars. Dodge red TNT!<br/>Move with mouse, touch, or ← → arrow keys.</p>
+            <button class="mc-btn primary" id="arcStartBtn" type="button"><span class="mc-btn-top">▶ PLAY NOW</span></button>
+          </div>
+        </div>
+        <p class="arcade-tip">Bonus XP is added to your explorer score every time you play!</p>
+      </div>
     </div>
   </dialog>
 

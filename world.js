@@ -360,22 +360,4 @@
     });
     raf = requestAnimationFrame(frame);
   }
-
-  /* ---------- hero role line: calm typing ---------- */
-  const roleEl = document.querySelector('.hero-role');
-  if (roleEl && !reduced) {
-    const roles = [roleEl.textContent.trim(), 'PYTHON + FASTAPI BACKENDS', 'GDGC BUILDATHON WINNER', 'OPEN TO INTERNSHIPS'];
-    roleEl.innerHTML = '<span class="sr-only">' + roles[0] + '</span><span class="role-live" aria-hidden="true">' + roles[0] + '</span>';
-    const live = roleEl.querySelector('.role-live');
-    let r = 0, n = roles[0].length, erasing = false;
-    (function step() {
-      const word = roles[r];
-      if (!erasing) {
-        if (n < word.length) { n++; live.textContent = word.slice(0, n); return void setTimeout(step, 70); }
-        erasing = true; return void setTimeout(step, 2600);
-      }
-      if (n > 0) { n--; live.textContent = word.slice(0, n); return void setTimeout(step, 35); }
-      erasing = false; r = (r + 1) % roles.length; setTimeout(step, 250);
-    })();
-  }
 })();

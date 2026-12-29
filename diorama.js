@@ -23,8 +23,13 @@
   };
   const FIRE = { x: 7.0, y: 4.8, z: 1.2 };
   const NORMALS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-  const ACC = [hex('#8fd7f2'), hex('#f2c968'), hex('#e8a9b8')];
-  const LM = [{ x: 9, y: 6 }, { x: 6, y: 1 }, { x: 3, y: 8 }].map((l, i) => ({
+  const ACC = [hex('#8fd7f2'), hex('#f2c968'), hex('#e8a9b8'), hex('#cfa8f5')];
+  const LM = [
+    { x: 9, y: 6 },
+    { x: 6, y: 1 },
+    { x: 2, y: 8 },
+    { x: 8, y: 8 }
+  ].map((l, i) => ({
     x: l.x, y: l.y, cx: l.x + 0.5, cy: l.y + 0.5, c: ACC[i], screen: mix(ACC[i], [255, 255, 255], 0.45)
   }));
 
@@ -92,7 +97,7 @@
     const v = { W: 0, H: 0, dpr: 1, tw: 48, th: 24, zh: 24, cx: 0, cy: 0 };
     let theta = 0.62, vel = 0, dragging = false, lastX = 0, visible = true, lastT = 0, raf = 0;
     let focus = 0, goal = null, hover = false;
-    const N = opts.count == null ? 3 : Math.min(3, opts.count);
+    const N = opts.count == null ? 4 : Math.min(4, opts.count);
     let cs = Math.cos(theta), sn = Math.sin(theta), bob = 0;
     const embers = [], smoke = [];
     let nextEmber = 0, nextSmoke = 0;
@@ -400,7 +405,7 @@
 
   function projectUI() {
     const card = document.getElementById('projCard');
-    const cards = Array.from(document.querySelectorAll('.quest-card')).slice(0, 3);
+    const cards = Array.from(document.querySelectorAll('.quest-card')).slice(0, 4);
     if (!card || !cards.length) { if (card) card.style.display = 'none'; return { count: 0, show() {}, bind() {} }; }
     const txt = (c, s) => { const n = c.querySelector(s); return n ? n.textContent.trim() : ''; };
     const P = cards.map((c) => ({
@@ -413,7 +418,7 @@
     const dots = []; let diorama = null;
     P.forEach((p, i) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('aria-label', 'Show project ' + (i + 1) + ': ' + p.title);
+      b.type = 'button'; b.className = 'pc-dot'; b.setAttribute('aria-label', 'Show project ' + (i + 1) + ': ' + p.title);
       b.addEventListener('click', () => { if (diorama) diorama.rotateTo(i); });
       $('pcDots').appendChild(b); dots.push(b);
     });
@@ -424,12 +429,13 @@
     };
     function show(i) {
       const p = P[i];
-      card.style.setProperty('--acc', rgb(ACC[i]));
+      if (!p) return;
+      card.style.setProperty('--acc', rgb(ACC[i] || ACC[0]));
       $('pcKicker').textContent = 'PROJECT ' + (i + 1) + ' / ' + P.length + '  ·  ' + p.type;
       const st = $('pcStatus'); st.textContent = p.status; st.className = 'pc-status ' + (/live/i.test(p.status) ? 'live' : 'wip');
       $('pcTitle').textContent = p.title; $('pcDesc').textContent = p.desc;
       const tags = $('pcTags'); tags.textContent = '';
-      p.tags.forEach((t) => { const s = document.createElement('span'); s.textContent = t; tags.appendChild(s); });
+      p.tags.slice(0, 4).forEach((t) => { const s = document.createElement('span'); s.className = 'pc-tag'; s.textContent = t; tags.appendChild(s); });
       const act = $('pcActions'); act.textContent = '';
       if (p.demo) act.appendChild(link('Live demo ↗', p.demo, true));
       if (p.code) act.appendChild(link('Code', p.code, false));
@@ -437,7 +443,7 @@
         const b = document.createElement('button'); b.type = 'button'; b.className = 'pc-btn'; b.textContent = 'Details';
         b.addEventListener('click', () => p.caseBtn.click()); act.appendChild(b);
       }
-      dots.forEach((d, k) => d.classList.toggle('on', k === i));
+      dots.forEach((d, k) => d.classList.toggle('active', k === i));
       card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
     }
     return { count: P.length, show, bind(d) { diorama = d; } };
