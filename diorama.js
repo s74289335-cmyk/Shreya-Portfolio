@@ -23,12 +23,13 @@
   };
   const FIRE = { x: 7.0, y: 4.8, z: 1.2 };
   const NORMALS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-  const ACC = [hex('#8fd7f2'), hex('#f2c968'), hex('#e8a9b8'), hex('#cfa8f5')];
+  const ACC = [hex('#8fd7f2'), hex('#f2c968'), hex('#e8a9b8'), hex('#cfa8f5'), hex('#f2b7a0')];
   const LM = [
     { x: 9, y: 6 },
     { x: 6, y: 1 },
     { x: 2, y: 8 },
-    { x: 8, y: 8 }
+    { x: 8, y: 8 },
+    { x: 1, y: 2 }
   ].map((l, i) => ({
     x: l.x, y: l.y, cx: l.x + 0.5, cy: l.y + 0.5, c: ACC[i], screen: mix(ACC[i], [255, 255, 255], 0.45)
   }));
@@ -97,7 +98,7 @@
     const v = { W: 0, H: 0, dpr: 1, tw: 48, th: 24, zh: 24, cx: 0, cy: 0 };
     let theta = 0.62, vel = 0, dragging = false, lastX = 0, visible = true, lastT = 0, raf = 0;
     let focus = 0, goal = null, hover = false;
-    const N = opts.count == null ? 4 : Math.min(4, opts.count);
+    const N = opts.count == null ? 5 : Math.min(5, opts.count);
     let cs = Math.cos(theta), sn = Math.sin(theta), bob = 0;
     const embers = [], smoke = [];
     let nextEmber = 0, nextSmoke = 0;
@@ -405,7 +406,7 @@
 
   function projectUI() {
     const card = document.getElementById('projCard');
-    const cards = Array.from(document.querySelectorAll('.quest-card')).slice(0, 4);
+    const cards = Array.from(document.querySelectorAll('.quest-card')).slice(0, 5);
     if (!card || !cards.length) { if (card) card.style.display = 'none'; return { count: 0, show() {}, bind() {} }; }
     const txt = (c, s) => { const n = c.querySelector(s); return n ? n.textContent.trim() : ''; };
     const P = cards.map((c) => ({

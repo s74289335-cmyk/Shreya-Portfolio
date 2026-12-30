@@ -277,6 +277,32 @@
           <a href="https://github.com/s74289335-cmyk/ChatMuse" target="_blank" rel="noreferrer">GitHub repo ↗</a>
         </div>
       `
+    },
+    questiongen: {
+      eyebrow: 'QUEST 05 // AI / EDTECH',
+      title: 'QUESTION GENERATOR',
+      body: `
+        <div class="case-block">
+          <h4>Mission</h4>
+          <p>Questioneria is a self-validating, multi-agent question generator that creates quantitative aptitude word problems across multiple domains and only publishes a question when three independent solver agents agree.</p>
+        </div>
+        <div class="case-block">
+          <h4>What I built</h4>
+          <ul>
+            <li>A multi-agent pipeline that generates questions, solves them independently, and validates consensus before publishing.</li>
+            <li>A web quiz flow for taking verified question sets by topic and count.</li>
+            <li>Downloadable question-and-solution PDFs generated from the same validated set.</li>
+          </ul>
+        </div>
+        <div class="case-block">
+          <h4>Loot / Tech</h4>
+          <p>Python, standard-library web server, multi-agent validation, HTML/CSS/JS, Render deployment.</p>
+        </div>
+        <div class="dialog-links">
+          <a href="https://question-generator-1-ifvs.onrender.com" target="_blank" rel="noreferrer">Live demo ↗</a>
+          <a href="https://github.com/s74289335-cmyk/Question-Generator" target="_blank" rel="noreferrer">GitHub repo ↗</a>
+        </div>
+      `
     }
   };
 

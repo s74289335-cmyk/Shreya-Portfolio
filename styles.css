@@ -1035,6 +1035,7 @@ img, svg, canvas { display: block; }
 .screen-sky { background: radial-gradient(circle at 50% 45%, #eefaff, #bfe6f9); }
 .screen-gold { background: radial-gradient(circle at 50% 45%, #fff9e5, #f9e1a6); }
 .screen-lilac { background: radial-gradient(circle at 50% 45%, #fbf5ff, #e2cefb); }
+.screen-peach { background: radial-gradient(circle at 50% 45%, #fff6f0, #f7d6c4); }
 
 .screen-grid {
   position: absolute; inset: 0;
@@ -1658,6 +1659,30 @@ img, svg, canvas { display: block; }
   .level-title { font-size: 1.12rem; }
   .level-lead { font-size: 0.96rem; }
   .hero-title { font-size: 1.35rem; }
+  .hero-title .line1 { font-size: 1.2rem; }
+  .profile-card { flex-direction: column; text-align: center; }
+  .profile-meta { width: 100%; }
+  .slot-links { grid-template-columns: 1fr; }
+  .skill-grid { grid-template-columns: 1fr; }
+  .skill-slot.core { grid-column: auto; }
+  .achievements-grid { grid-template-columns: 1fr; }
+  .journey-map { padding-left: 32px; }
+  .node-marker { left: -36px; }
+  .portal-value { font-size: 0.86rem; }
+  .footer-inner { flex-direction: column; text-align: center; justify-content: center; }
+  #toastRoot { left: 14px; right: 14px; bottom: 14px; align-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+t-size: 1.35rem; }
   .hero-title .line1 { font-size: 1.2rem; }
   .profile-card { flex-direction: column; text-align: center; }
   .profile-meta { width: 100%; }
